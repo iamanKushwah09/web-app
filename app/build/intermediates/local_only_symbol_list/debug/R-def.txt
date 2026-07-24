@@ -1,0 +1,17 @@
+R_DEF: Internal format may change without notice
+local
+id action_change_domain
+id action_reload
+id domainEditText
+id domainEntryLayout
+id loadButton
+id progressBar
+id webView
+layout activity_main
+menu main_menu
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string domain_hint
+string enter_domain_title
+string save_and_load
