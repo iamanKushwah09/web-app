@@ -230,7 +230,7 @@ ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\tr
 		ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-permission#com.example.domainwebview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#com.example.admin.selection.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
@@ -240,7 +240,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-uses-permission#com.example.domainwebview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#com.example.admin.selection.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\Shivani Sharma\.gradle\caches\transforms-3\61099e8c00b8028e332fc0fb007b93c9\transformed\core-1.12.0\AndroidManifest.xml:26:22-94

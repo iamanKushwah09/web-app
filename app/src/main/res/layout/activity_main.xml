@@ -3,14 +3,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- WebView (site yahan load hoga) -->
+    <!-- WebView -->
     <WebView
         android:id="@+id/webView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone" />
+        android:layout_height="match_parent" />
 
-    <!-- Progress bar jab tak page load ho raha ho -->
+    <!-- Progress bar -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
@@ -19,42 +18,5 @@
         android:layout_gravity="top"
         android:max="100"
         android:visibility="gone" />
-
-    <!-- Domain entry screen (pehli baar ya "Change Domain" par dikhega) -->
-    <LinearLayout
-        android:id="@+id/domainEntryLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="32dp"
-        android:background="#FFFFFF">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/enter_domain_title"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
-
-        <EditText
-            android:id="@+id/domainEditText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/domain_hint"
-            android:inputType="textUri"
-            android:padding="12dp">
-            <requestFocus />
-        </EditText>
-
-        <Button
-            android:id="@+id/loadButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/save_and_load" />
-
-    </LinearLayout>
 
 </FrameLayout>

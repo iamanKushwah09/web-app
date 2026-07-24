@@ -4,7 +4,7 @@
     "type": "COMPATIBLE_SCREEN_MANIFEST",
     "kind": "Directory"
   },
-  "applicationId": "com.example.domainwebview",
+  "applicationId": "com.example.admin.selection",
   "variantName": "debug",
   "elements": []
 }

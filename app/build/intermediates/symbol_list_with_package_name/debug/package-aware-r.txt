@@ -2904,6 +2904,8 @@ drawable ic_call_decline_low
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
 drawable ic_keyboard_black_24dp
+drawable ic_launcher_background
+drawable ic_launcher_foreground
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
@@ -3042,7 +3044,6 @@ id action_bar_root
 id action_bar_spinner
 id action_bar_subtitle
 id action_bar_title
-id action_change_domain
 id action_container
 id action_context_bar
 id action_divider
@@ -3126,8 +3127,6 @@ id disableHome
 id disablePostScroll
 id disableScroll
 id disjoint
-id domainEditText
-id domainEntryLayout
 id dragDown
 id dragEnd
 id dragLeft
@@ -3203,7 +3202,6 @@ id line3
 id linear
 id listMode
 id list_item
-id loadButton
 id m3_side_sheet
 id marquee
 id masked
@@ -3688,8 +3686,6 @@ string character_counter_content_description
 string character_counter_overflowed_content_description
 string character_counter_pattern
 string clear_text_end_icon_content_description
-string domain_hint
-string enter_domain_title
 string error_a11y_label
 string error_icon_content_description
 string exposed_dropdown_menu_content_description
@@ -3803,7 +3799,6 @@ string path_password_eye
 string path_password_eye_mask_strike_through
 string path_password_eye_mask_visible
 string path_password_strike_through
-string save_and_load
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description

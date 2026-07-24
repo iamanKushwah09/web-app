@@ -4,7 +4,7 @@
     "type": "PACKAGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.example.domainwebview",
+  "applicationId": "com.example.admin.selection",
   "variantName": "debug",
   "elements": [
     {

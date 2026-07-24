@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Web App</string>
-    <string name="domain_hint">e.g., example.com or https://example.com</string>
-    <string name="enter_domain_title">Enter Website Domain</string>
-    <string name="save_and_load">Save and Load</string>
+    <string name="app_name">Admin Selectionfootwear</string>
 </resources>
