@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Admin Selectionfootwear</string>
+    <!-- Flavor specific strings will override this -->
 </resources>

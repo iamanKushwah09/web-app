@@ -16,10 +16,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
 
-    companion object {
-        private const val FIXED_URL = "https://admin.selectionfootwear.com/"
-    }
-
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +30,8 @@ class MainActivity : AppCompatActivity() {
         setupWebView()
         setupCookies()
         
-        webView.loadUrl(FIXED_URL)
+        // Load URL from flavor config
+        webView.loadUrl(BuildConfig.SITE_URL)
     }
 
     private fun setupCookies() {
