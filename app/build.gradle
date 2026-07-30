@@ -30,6 +30,16 @@ android {
             applicationId "com.example.store.selection"
             buildConfigField "String", "SITE_URL", "\"https://selectionfootwear.com\""
         }
+        medikart {
+            dimension "version"
+            applicationId "com.example.admin.medikart24"
+            buildConfigField "String", "SITE_URL", "\"https://admin.medikart24.in\""
+        }
+        medikartStore {
+            dimension "version"
+            applicationId "com.example.store.medikart24"
+            buildConfigField "String", "SITE_URL", "\"https://medikart24.in/\""
+        }
     }
 
     buildTypes {

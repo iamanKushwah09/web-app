@@ -18,7 +18,7 @@
     android:height="108dp"
     android:viewportWidth="24"
     android:viewportHeight="24"
-    android:tint="#1EBA4A">
+    android:tint="#0000DF">
   <group android:scaleX="0.522"
       android:scaleY="0.522"
       android:translateX="5.736"

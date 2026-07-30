@@ -1,51 +1,38 @@
-# Implementation Plan - Multi-App Product Flavors
+# Implementation Plan - Create "Store Medikart24" App Variant
 
-The goal is to create two separate apps ("Admin Selectionfootwear" and "Store Selectionfootwear") from the same code. They will have unique IDs so they don't override each other on the phone.
+The user wants to create another independent app for the domain `https://medikart24.in/` with the name `Store Medikart24`. It must not override existing apps.
 
 ## Proposed Changes
 
-### [Build System]
+### 1. Update build.gradle
+Add a new product flavor `medikartStore`.
 
-#### [MODIFY] [build.gradle](file:///C:/Users/Shivani%20Sharma/Desktop/DomainWebViewApp/app/build.gradle)
-- Enable `buildConfig` support.
-- Define `flavorDimensions "app_type"`.
-- Create two flavors:
-    - `admin`: ID `com.example.admin.selection`, URL `https://admin.selectionfootwear.com/`
-    - `store`: ID `com.example.store.selection`, URL `https://selectionfootwear.com`
+#### [MODIFY] [app/build.gradle](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/build.gradle)
+- Add `medikartStore` flavor.
+- Set `applicationId "com.example.store.medikart24"`.
+- Set `buildConfigField "String", "SITE_URL", "\"https://medikart24.in/\""`.
 
-### [Logic]
+### 2. Create Flavor-Specific Resources
+Create the necessary folder structure and `strings.xml` for the new app name.
 
-#### [MODIFY] [MainActivity.kt](file:///C:/Users/Shivani%20Sharma/Desktop/DomainWebViewApp/app/src/main/java/com/example/domainwebview/MainActivity.kt)
-- Replace the hardcoded `FIXED_URL` with `BuildConfig.SITE_URL`. This allows the app to load different websites based on which version is being built.
+#### [NEW] [strings.xml](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/medikartStore/res/values/strings.xml)
+- Define `<string name="app_name">Store Medikart24</string>`.
 
-### [Resources & Branding]
-
-#### [MOVE] Resource Directories
-- Create flavor-specific directories:
-    - `src/admin/res/`
-    - `src/store/res/`
-- Move the Admin-specific `strings.xml` and icons to `src/admin/res/`.
-- Create new Store-specific `strings.xml` and icons in `src/store/res/`.
+#### [NEW] Logo Directory Structure
+- Create `app/src/medikartStore/res/drawable` and other mipmap folders to allow the user to set a separate logo.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> **Build Variants**: To switch between building the Admin app and the Store app, you must use the **"Build Variants"** tab in Android Studio (usually found on the bottom-left edge).
->
-> **Separate Icons**: Since you want different logos, you will now have two separate `res` folders. I will set up the structure, and you can put the different logos in their respective `mipmap` folders.
-
-## Self-Help Guide (Educational)
-
-I will create a separate document explaining how **Product Flavors** work so you can add 10 or 20 more apps in the future by yourself.
+> **Unique App:** This app will have the package name `com.example.store.medikart24`. This ensures it installs as a separate app from "Admin Medikart24" and "Admin Selection".
 
 ## Verification Plan
 
-### Automated Tests
-- Build both APKs using:
-    - `./gradlew assembleAdminDebug`
-    - `./gradlew assembleStoreDebug`
+### Automated Verification
+- Run Gradle sync.
+- Build the `medikartStoreDebug` variant.
 
 ### Manual Verification
-1. Install **Admin** app.
-2. Install **Store** app.
-3. Verify both icons appear separately on the phone and open their respective websites.
+- Deploy `medikartStoreDebug` to a device.
+- Verify the app name is "Store Medikart24".
+- Verify it loads `https://medikart24.in/`.
