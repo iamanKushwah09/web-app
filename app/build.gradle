@@ -40,6 +40,11 @@ android {
             applicationId "com.example.store.medikart24"
             buildConfigField "String", "SITE_URL", "\"https://medikart24.in/\""
         }
+        martBusy {
+            dimension "version"
+            applicationId "com.example.martbusy"
+            buildConfigField "String", "SITE_URL", "\"\""
+        }
     }
 
     buildTypes {

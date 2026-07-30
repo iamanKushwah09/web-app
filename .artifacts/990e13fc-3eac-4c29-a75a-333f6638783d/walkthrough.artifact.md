@@ -1,27 +1,37 @@
-# Walkthrough - New Store Medikart24 App Variant Created
+# Walkthrough - MartBusy App with Domain Entry Page
 
-I have created another completely independent app variant for the **Store Medikart24** website.
+I have implemented the new **MartBusy** app variant along with a professional **Domain Entry Page**.
 
-## Changes Made
+## New Features
 
-### 1. New Build Flavor: `medikartStore`
-I added a new flavor in [app/build.gradle](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/build.gradle):
-- **Unique App ID:** `com.example.store.medikart24` (Prevents overriding other apps).
-- **Fixed URL:** `https://medikart24.in/`
+### 1. MartBusy App Variant
+- **Name:** MartBusy
+- **Unique Package:** `com.example.martbusy`
+- **Behavior:** This version is designed for users who want to enter their own store URL manually.
 
-### 2. Isolated Resources
-Created a dedicated resource folder for this variant at `app/src/medikartStore/res`:
-- **App Name:** Set to **"Store Medikart24"** in [strings.xml](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/medikartStore/res/values/strings.xml).
-- **Logo Folders:** Ready for you to add a unique logo for this store app.
+### 2. Domain Entry Page (Smart Launcher)
+- **Interactive Start:** When you open MartBusy for the first time, you will see a professional welcome screen asking for your store's URL.
+- **Persistence:** Once you enter the URL, the app remembers it. You won't have to enter it again the next time you open the app.
+- **Smart Logic:**
+    - For your existing apps (**Selectionfootwear**, **Medikart**), the app will **skip** this page automatically and load their fixed domains immediately, just like before.
+    - Only apps without a pre-set domain (like MartBusy) will show this entry screen.
 
-## How to Install the Store App
+### 3. Professional Design
+- I created a clean, modern layout for the entry page with a white background, rounded input fields, and a blue "Enter Store" button.
 
-1. Open the **Build Variants** window (bottom-left corner of Android Studio).
-2. Change the `:app` variant to **`medikartStoreDebug`**.
-3. Click the Green **Run** button.
+## How to Test
 
-This will install the **Store Medikart24** app on your phone without touching the "Admin Medikart24" or "Selectionfootwear" apps.
+1.  **Select Build Variant:** In Android Studio, go to **Build Variants** and select **`martBusyDebug`**.
+2.  **Run the App:**
+    - On the first run, you will see the **"Welcome to MartBusy"** screen.
+    - Type a URL (e.g., `https://logicfirst.in`) and click **"Enter Store"**.
+    - The website will load.
+    - Close the app and open it again; it should go directly to the website without asking for the URL.
+3.  **Test Existing Apps:** Switch to `adminDebug` or `medikartDebug`. They should still work exactly as they did before, loading their specific domains automatically.
 
-## Verification Result
-- **Build Status:** Success (`assembleMedikartStoreDebug`)
-- **App Identity:** Unique Package Name and App Label.
+## Files Created/Modified
+- [DomainEntryActivity.kt](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/main/java/com/example/domainwebview/DomainEntryActivity.kt) [NEW]
+- [activity_domain_entry.xml](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/main/res/layout/activity_domain_entry.xml) [NEW]
+- [edit_text_bg.xml](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/main/res/drawable/edit_text_bg.xml) [NEW]
+- [AndroidManifest.xml](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/src/main/AndroidManifest.xml) [MODIFIED]
+- [app/build.gradle](file:///C:/Users/Shivani Sharma/Desktop/DomainWebViewApp/app/build.gradle) [MODIFIED]

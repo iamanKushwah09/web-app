@@ -20,9 +20,11 @@ import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import java.io.File
@@ -36,6 +38,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
+
+    private val PREFS_NAME = "AppPrefs"
+    private val KEY_DOMAIN = "saved_domain"
 
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
 
@@ -94,8 +99,10 @@ class MainActivity : AppCompatActivity() {
         setupCookies()
         setupDownloadListener()
         
-        // Load URL from flavor config
-        webView.loadUrl(BuildConfig.SITE_URL)
+        // Load URL from preferences or flavor config
+        val savedDomain = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_DOMAIN, BuildConfig.SITE_URL)
+        webView.loadUrl(savedDomain ?: BuildConfig.SITE_URL)
     }
 
     private fun setupCookies() {
@@ -259,8 +266,52 @@ class MainActivity : AppCompatActivity() {
                 webView.reload()
                 true
             }
+            R.id.action_change_domain -> {
+                showChangeDomainDialog()
+                true
+            }
+            R.id.action_about -> {
+                startActivity(Intent(this, AboutActivity::class.java))
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun showChangeDomainDialog() {
+        val editText = EditText(this)
+        val currentUrl = webView.url ?: BuildConfig.SITE_URL
+        editText.setText(currentUrl)
+        editText.setPadding(50, 20, 50, 20)
+
+        AlertDialog.Builder(this)
+            .setTitle("Change Domain")
+            .setMessage("Enter new URL (e.g., https://google.com)")
+            .setView(editText)
+            .setPositiveButton("Save") { _, _ ->
+                val newUrl = editText.text.toString().trim()
+                if (newUrl.isNotEmpty() && (newUrl.startsWith("http://") || newUrl.startsWith("https://"))) {
+                    saveDomain(newUrl)
+                    webView.loadUrl(newUrl)
+                    Toast.makeText(this, "Domain Updated", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "Please enter a valid URL starting with http:// or https://", Toast.LENGTH_LONG).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .setNeutralButton("Reset") { _, _ ->
+                saveDomain(BuildConfig.SITE_URL)
+                webView.loadUrl(BuildConfig.SITE_URL)
+                Toast.makeText(this, "Reset to Default", Toast.LENGTH_SHORT).show()
+            }
+            .show()
+    }
+
+    private fun saveDomain(url: String) {
+        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_DOMAIN, url)
+            .apply()
     }
 
     override fun onBackPressed() {

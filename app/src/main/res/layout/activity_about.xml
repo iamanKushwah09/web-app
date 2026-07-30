@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="About Us"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#212529"
+            android:layout_marginBottom="16dp"/>
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="4dp"
+            android:background="#007BFF"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LogicFirst"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#007BFF"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LogicFirst is a premier digital solutions provider dedicated to transforming businesses through innovative technology. We specialize in crafting high-performance web and mobile applications that deliver exceptional user experiences. Our mission is to empower organizations with scalable, secure, and future-ready digital platforms."
+            android:textSize="16sp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#495057"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Our Founder"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#212529"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Abhinav Kumar Sikarwar"
+            android:textSize="18sp"
+            android:textColor="#343A40"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Under the visionary leadership of Abhinav Kumar Sikarwar, LogicFirst has grown into a trusted partner for businesses seeking to navigate the complexities of the digital landscape. With a passion for excellence and a commitment to innovation, he continues to drive the company towards new heights of success."
+            android:textSize="16sp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#495057"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Contact &amp; Website"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#212529"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/websiteLink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="https://logicfirst.in"
+            android:textSize="16sp"
+            android:textColor="#007BFF"
+            android:autoLink="web"
+            android:linksClickable="true"
+            android:layout_marginBottom="32dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="© 2026 LogicFirst. All rights reserved."
+            android:textSize="12sp"
+            android:gravity="center"
+            android:textColor="#ADB5BD"/>
+
+    </LinearLayout>
+</ScrollView>
